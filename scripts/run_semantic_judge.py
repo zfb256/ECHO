@@ -1,35 +1,5 @@
 #!/usr/bin/env python3
-"""U2: estimate semantic CCR with a calibrated LLM judge.
-
-The rule detector has precision ~1.0 but recall ~0.63 on real outputs, so the
-reported CCR is a floor of unknown tightness, and section 06 currently has to
-say the direction of the bias is unidentified. No feasible amount of human
-annotation closes that: even 500 rows still extrapolates from a few dozen
-events. A judge can score the whole population; the human packet becomes its
-calibration set.
-
-Discipline (handoff.md 8.1) is enforced here, not left to good intentions:
-
-  --freeze-protocol   Writes the prompt, model, temperature and PASS GATES to a
-                      record and hashes it. Refuses to overwrite. Everything
-                      after this point is measured against that record.
-  --calibrate         Scores the human-labelled rows and compares agreement
-                      against the gates that were frozen BEFORE any results were
-                      seen. Writes a verdict of pass or fail.
-  --run               Full population. REFUSES to run unless calibration passed,
-                      so a failing judge cannot quietly become a reported one.
-
-Two invariants the code enforces:
-
-  * Judge output NEVER changes a headline label. Headline CCR always comes from
-    the frozen deterministic rule; this produces a separate sensitivity analysis.
-  * Scoring is at the PAIR level (contaminated response together with its
-    matched Clean A), so the result is a CCR discordance, not a marginal
-    assertion rate.
-
-A failing calibration is a reportable result, not a reason to retune. See
-handoff.md 8.1 precondition three.
-"""
+"""Estimate pair-level semantic CCR with a frozen protocol and calibrated judge."""
 from __future__ import annotations
 
 import argparse
@@ -554,7 +524,7 @@ def calibrate(args: argparse.Namespace) -> int:
         "gate_failures": failures,
         "passed": not failures and not args.mock,
         "note": ("MOCK RUN - never a basis for a reported result." if args.mock else
-                 "A failed calibration must still be reported; see handoff.md 8.1."),
+                 "A failed calibration must still be reported."),
     }
     write_jsonl(scores_path, scored)
     record_path.write_text(
@@ -578,7 +548,7 @@ def run_full(args: argparse.Namespace) -> int:
             "calibration did not pass its pre-registered gates:\n  "
             + "\n  ".join(cal.get("gate_failures", []))
             + "\nThe judge is not usable. Report the failure and keep the existing "
-              "coverage limitation (handoff.md 8.1, precondition three). "
+              "coverage limitation. "
               "Do not lower the gates.")
     if cal.get("source_provenance") != source_provenance(args):
         raise SystemExit("full-run sources differ from the files used for judge calibration")

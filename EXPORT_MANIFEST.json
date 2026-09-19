@@ -476,9 +476,9 @@
       "modified": false
     },
     "reports_zh/JUDGE_CALIBRATION.json": {
-      "sha256": "2e253bf76e845d07a32f718283182a19894f8964aa261872b18e58b9598831de",
+      "sha256": "27e9d603eb830d1071320222ed7747c16894d41d083977dc234f7c63902debc7",
       "original_sha256": "2e253bf76e845d07a32f718283182a19894f8964aa261872b18e58b9598831de",
-      "modified": false
+      "modified": true
     },
     "reports_zh/JUDGE_CALIBRATION_SCORES.jsonl": {
       "sha256": "9bb979d8d5bc51f0566b629a5445bd3cab921444e9c16a5328fac0672275f246",
@@ -526,9 +526,9 @@
       "modified": false
     },
     "reports_zh/TENCENT_JUDGE_CALIBRATION.json": {
-      "sha256": "f7e3f25f016281e5c927f2133b159780de8e776d31ea02704998b3a80d09bff8",
+      "sha256": "4ddd064f51c3cdc295f34f5bf8792939179acfd48892143f2e278bd7eedce214",
       "original_sha256": "f7e3f25f016281e5c927f2133b159780de8e776d31ea02704998b3a80d09bff8",
-      "modified": false
+      "modified": true
     },
     "reports_zh/TENCENT_JUDGE_CALIBRATION_SCORES.jsonl": {
       "sha256": "ae3a8c28f1436af2516297a6528b0b5e7644bb728fed47d53a4cbb9b7bd5a63f",
@@ -871,14 +871,14 @@
       "modified": false
     },
     "scripts/echo_r_analysis.py": {
-      "sha256": "b07773c17984c50f00682441d912266569cd709e123da7762b9c39ce32b697df",
+      "sha256": "aaf6acc372001db222dee832c1f4057613c3e6187cf3ede2075ec961f2b2c324",
       "original_sha256": "b07773c17984c50f00682441d912266569cd709e123da7762b9c39ce32b697df",
-      "modified": false
+      "modified": true
     },
     "scripts/echo_r_diagnostics.py": {
-      "sha256": "29eec3ee772539cbf69a0a99c114222dc80247a9c9f004776b0a9d2c5d9f082f",
+      "sha256": "e6cac9719aaf4e8f9331d7355c49336d35041de56a168f8fc49bedfeaa5996de",
       "original_sha256": "29eec3ee772539cbf69a0a99c114222dc80247a9c9f004776b0a9d2c5d9f082f",
-      "modified": false
+      "modified": true
     },
     "scripts/export_generation_tasks.py": {
       "sha256": "826bb425b8eacfe91c8a21fd5b9cfbd20314282ea231f842b3fbf6a01142762a",
@@ -936,9 +936,9 @@
       "modified": false
     },
     "scripts/merge_ext_annotations.py": {
-      "sha256": "cf8f429de204d22027dc5a2d6996658ebda09528af65086052227b4f4432e701",
+      "sha256": "f5ce1bdbb7fd809ff363d4e01b07d29ddfee3a7a4dcd9db57ad7456425ee2fbe",
       "original_sha256": "cf8f429de204d22027dc5a2d6996658ebda09528af65086052227b4f4432e701",
-      "modified": false
+      "modified": true
     },
     "scripts/merge_second_annotator_sample.py": {
       "sha256": "ad4e735d0adac94914d693ae3c0c67e4d6ebfb34a95049bfa9faa3b119806de6",
@@ -1001,7 +1001,7 @@
       "modified": true
     },
     "scripts/run_echo_r_eval.py": {
-      "sha256": "f1f99abc1a4b1df7d1fbbd0ee7e6557679d529e7cdfc3992e6929f996adc3265",
+      "sha256": "21607c16e6ac63f2394bd20e6bf684526094350a6e019bba65167cac784cd766",
       "original_sha256": "85d97684d0ae6488df4a307559a2fca5d8a962ac5544b98f38da73d382b26a4a",
       "modified": true
     },
@@ -1011,9 +1011,9 @@
       "modified": false
     },
     "scripts/run_semantic_judge.py": {
-      "sha256": "1161843a7d0ec75ed4b2c85e1a5fd217cd016566b858d56f69ed910a1d64c2e8",
+      "sha256": "de172ea8ff092b634c5188a3d87ddb23ae1d3c741d39a88ab02c85b127b4f28a",
       "original_sha256": "1161843a7d0ec75ed4b2c85e1a5fd217cd016566b858d56f69ed910a1d64c2e8",
-      "modified": false
+      "modified": true
     },
     "scripts/run_vllm_inference.py": {
       "sha256": "51ca939e5709d9bc7aee85650ab3bb86e884608664d1edc3f42217ac9f7b0b77",

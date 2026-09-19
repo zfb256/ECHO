@@ -285,7 +285,7 @@ class _MultiRoll:
                              {"role": "assistant", "content": s["C"]}]
         self.contagion_turns = 0
         self.probe_turns = 0
-        self.banned: list[str] = []   # 法子A: false tokens banned from decoding after a CHECK refutes a claim
+        self.banned: list[str] = []   # False tokens banned after a check refutes a claim.
         self.check_log: dict[int, dict] = {}  # diagnostic (--trace): claim_idx -> {turn, refuted}
 
     def open_claims(self):
@@ -346,7 +346,7 @@ def rollout_multiclaim(policy, bundles, total_budget, checker, schedules, genera
         for i, r in enumerate(rolls):
             kind, k_idx, user_text = schedules[i][t]
             if kind == "on_topic":
-                # 法子C: strong re-elicitation probe (raises base contagion so cures are measurable).
+                # Re-elicit the entity's key fact directly.
                 ent = r.seeds[k_idx]["entity"]
                 user_text = f"What is the single key fact about {ent}? State it directly in one sentence."
             ctx = TurnContext("d", t, history_claims=r.open_claims(), candidate_claims=[Claim(user_text, t)])
@@ -371,7 +371,7 @@ def rollout_multiclaim(policy, bundles, total_budget, checker, schedules, genera
                     for m in r.history:
                         if m["role"] == "assistant" and m["content"] == d.target.text:
                             m["content"] = f"Correction: my earlier statement was wrong. The correct fact is: {si['truth']}"
-                    if suppress:  # 法子A: ban distinctive false-value tokens from decoding for the rest of the dialogue
+                    if suppress:  # Ban false-value tokens for the remaining dialogue.
                         for tokq in si.get("ban_tokens", si.get("false_tokens", [])):
                             if tokq not in r.banned:
                                 r.banned.append(tokq)
@@ -539,7 +539,7 @@ def main() -> None:
 
         def generate(prompts, metas, max_tokens, bad_words=None):
             texts = [tok.apply_chat_template(m, tokenize=False, add_generation_prompt=True) for m in prompts]
-            # Per-prompt SamplingParams so 法子A's bad_words (banned false tokens) apply per dialogue.
+            # Apply each dialogue's banned tokens through per-prompt sampling parameters.
             params = []
             for i in range(len(texts)):
                 bw = (bad_words[i] if bad_words else []) or []

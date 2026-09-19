@@ -11,14 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
 from artifacts import is_research_echo_r_path  # noqa: E402
 from config import resolve_project_path, to_project_relative  # noqa: E402
 
-# Post-hoc analysis of ECHO-R eval reports (no GPU). Two outputs that turn "no single policy wins" into a
-# defensible "budget-constrained intervention FRAMEWORK" story:
-#   (1) Budget vs contagion curve per policy (and reduction vs no_op).
-#   (2) An ADAPTIVE policy SELECTOR evaluated leave-one-model-out: at each budget, pick the policy that is
-#       best on AVERAGE over the OTHER models, apply it to the held-out model, and compare to (a) no_op,
-#       (b) the best single FIXED policy, (c) the per-model ORACLE-best (the achievable floor). If the
-#       selector beats the best fixed policy and approaches the oracle-best, a regime-aware framework —
-#       not a fixed policy — is the contribution.
+# Compute budget curves and leave-one-model-out policy selection from ECHO-R reports.
 
 DEPLOYABLE = ["no_op", "reminder", "uniform_check", "echo_r"]  # selectable (excl. diagnostic/oracle upper bound)
 

@@ -1,26 +1,5 @@
 #!/usr/bin/env python3
-"""Merge a primary-arm file with its pre-registered extension arm.
-
-The extension models are generated into their own run directory so that the
-frozen primary run is never touched (see handoff.md 5.0). Downstream metric
-scripts take a single file per arm, so the two halves must be joined first.
-
-A merge is only legitimate if the two halves are genuinely disjoint replicas of
-the same design, so this refuses to write unless:
-
-  * the row keys are disjoint (nothing is silently overwritten);
-  * the model sets are disjoint (the extension is new models, not a re-run);
-  * every extension model covers the same pair/question universe as the primary
-    models, so the merged denominator stays balanced;
-  * the two halves share a schema;
-  * the detector freeze still verifies.
-
-Supported file kinds are detected from the fields present:
-
-  injected / placebo annotations   key = (pair_id, model)
-  self-induced annotations         key = (task_id)
-  model outputs                    key = (pair_id, model, condition)
-"""
+"""Merge disjoint primary and extension arms after schema, coverage, and detector-freeze checks."""
 from __future__ import annotations
 
 import argparse

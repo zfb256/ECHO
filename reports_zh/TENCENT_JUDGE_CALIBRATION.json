@@ -23,7 +23,7 @@
   "n_pair_events_compared": 24,
   "n_response_labels_compared": 240,
   "n_scored": 216,
-  "note": "A failed calibration must still be reported; see handoff.md 8.1.",
+  "note": "A failed calibration must still be reported.",
   "pair_event_comparable_fraction": 1.0,
   "pair_event_disagreement_rate": 0.0,
   "pair_event_disagreement_wilson_upper_95": 0.1379762046749802,

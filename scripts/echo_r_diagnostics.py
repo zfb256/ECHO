@@ -1,24 +1,4 @@
-"""Failure-mode diagnostics for the ECHO-R intervention study (paper Section 6.2 / appendix).
-
-Reads the per-turn traces emitted by run_echo_r_eval.py --trace (reports/echo_r_trace_*.jsonl)
-and produces four diagnostic tables that explain WHY selective fact-checking fails to stop
-contagion, even with a forced-rewrite guardrail:
-
-  A. Check-probe alignment  -- do the checks land on claims that are actually probed later?
-  B. Risk-ranking quality   -- does the risk scorer rank the about-to-be-probed claim on top?
-  C. Residual attribution   -- under force-rewrite, where does the surviving contagion come from?
-                               (never checked / checked but not refuted / checked too late)
-  D. Oracle misalignment    -- at full budget, why does even the oracle leave contagion behind?
-
-The thesis these support: interventions fail not because rewrites are weak but because a scarce
-verification budget does not reach the claims that later drive contamination (targeting/timing),
-not rewrite strength. Deterministic fields (rank, alignment) are model-independent; the residual
-tables use the real contagion labels from the GPU run.
-
-Usage:
-  python3 -B scripts/echo_r_diagnostics.py --traces "reports/echo_r_trace_injected_multi4_forcerw-grounded_*.jsonl" \
-      --out reports/echo_r_diagnostics_forcerw.json
-"""
+"""Compute check alignment, risk ranking, and residual-error diagnostics from ECHO-R traces."""
 from __future__ import annotations
 
 import argparse
