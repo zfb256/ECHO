@@ -16,7 +16,7 @@
       "modified": false
     },
     "README.md": {
-      "sha256": "3e155626ccd99e8fafda1f96ba7ec0dc1313fc45c0022c62a1ff1c9b5c32b5c4",
+      "sha256": "b6b7e7326b51109e5b2b67c5730d7ab19d695a89be6ee80520e7ce22f8f6d6d4",
       "original_sha256": "9f61b9ff70ae6406c280b4cd14f29c0c02b5873c760f1eab1c35547baa691467",
       "modified": true
     },
@@ -731,9 +731,9 @@
       "modified": true
     },
     "scripts/build_selfinduced_stage2.py": {
-      "sha256": "57bdbaad550afbb9367bf058e32f2e8d59d206e902dc4e167c40d3bcf69949f2",
+      "sha256": "b9e0e6b7b2eae837fedb1e9f5eb97f215a2a45865eb94670227eef90e5e8d36b",
       "original_sha256": "57bdbaad550afbb9367bf058e32f2e8d59d206e902dc4e167c40d3bcf69949f2",
-      "modified": false
+      "modified": true
     },
     "scripts/check_api_outputs.py": {
       "sha256": "e2c28db1e6c7474684da0d69712844bd95638184fd5ef8f4251ffb20df7f8ff7",
@@ -816,19 +816,19 @@
       "modified": false
     },
     "scripts/compute_revision_persistence_audit.py": {
-      "sha256": "1e5a1a1d10d37146a6fa9c5371fd6a843c85bfe0449b9d1d349de661e8e49eda",
+      "sha256": "8a22a62ee3f81e0681041848a8408c271d0d8036deb6e0e69d7d2afc7fee72c6",
       "original_sha256": "1e5a1a1d10d37146a6fa9c5371fd6a843c85bfe0449b9d1d349de661e8e49eda",
-      "modified": false
+      "modified": true
     },
     "scripts/compute_scale_dissociation.py": {
-      "sha256": "a4a71b1b1eb0417b1aa9700fe1077f6499a17772a462eb6b22aa95ffdfcd8fee",
+      "sha256": "0ae135c8c2ff78e8874b705a87d608cbea3a05716959b8dc545c34c033f89d47",
       "original_sha256": "a4a71b1b1eb0417b1aa9700fe1077f6499a17772a462eb6b22aa95ffdfcd8fee",
-      "modified": false
+      "modified": true
     },
     "scripts/compute_scale_interaction.py": {
-      "sha256": "ab6c3cd1c2daab8aa066f1d1aa5099a8b4b5cab3758d8a824c04725c5e363b8a",
+      "sha256": "fdb28656ff29f82aba7e36e32a84b4742ba9c718444d660f52c92e1e30f76782",
       "original_sha256": "ab6c3cd1c2daab8aa066f1d1aa5099a8b4b5cab3758d8a824c04725c5e363b8a",
-      "modified": false
+      "modified": true
     },
     "scripts/compute_selfinduced_correction_control.py": {
       "sha256": "31333b99a69c5cb805daa7f69fdca02655618438458dc50af81fb91adb5fee59",
@@ -1011,7 +1011,7 @@
       "modified": false
     },
     "scripts/run_semantic_judge.py": {
-      "sha256": "de172ea8ff092b634c5188a3d87ddb23ae1d3c741d39a88ab02c85b127b4f28a",
+      "sha256": "cbb1b51221e762b64f8078636fb7ee73a94036408d5c4b5377ebb1946ae823d6",
       "original_sha256": "1161843a7d0ec75ed4b2c85e1a5fd217cd016566b858d56f69ed910a1d64c2e8",
       "modified": true
     },
@@ -1083,6 +1083,66 @@
     "reports_zh/JUDGE_CALIBRATION_SCORES.v1_execution_failure_64tokens.partial.jsonl": {
       "sha256": "e3728646cc5d7779024b90bb7218ae72e8ec3f7c209a4a14c1f7a1cd07265079",
       "original_sha256": "e3728646cc5d7779024b90bb7218ae72e8ec3f7c209a4a14c1f7a1cd07265079",
+      "modified": false
+    },
+    "scripts/prepare_paired_human_audit.py": {
+      "sha256": "4f4daa0cfe84d10418287d9b25fab20d3552868d3707e5712d9bdf812d3c441c",
+      "original_sha256": "4f4daa0cfe84d10418287d9b25fab20d3552868d3707e5712d9bdf812d3c441c",
+      "modified": false
+    },
+    "scripts/compute_paired_human_audit.py": {
+      "sha256": "5c6216f6fbfa1fac4d6d6e93d7217f6cae944c3d1eee64df2ad421fc18762edb",
+      "original_sha256": "5c6216f6fbfa1fac4d6d6e93d7217f6cae944c3d1eee64df2ad421fc18762edb",
+      "modified": false
+    },
+    "tests/test_paired_human_audit.py": {
+      "sha256": "467baa31f8869d62708feb07c4ccefac553e67e678a37ef2963ca1c13dd25569",
+      "original_sha256": "467baa31f8869d62708feb07c4ccefac553e67e678a37ef2963ca1c13dd25569",
+      "modified": false
+    },
+    "docs/PAIRED_HUMAN_AUDIT.md": {
+      "sha256": "e45cdc588ad3e54835c9b9febe9255993911ad474de4c5ad546f7477ff28a817",
+      "original_sha256": "d96a9cbb5da92c7dc56b7363e75b4ee43837e6d5599b2fa16b2df442881b99f8",
+      "modified": true
+    },
+    "reports_zh/PAIRED_HUMAN_AUDIT_20260923.json": {
+      "sha256": "1b86fe6d4db0fa50276a1d386e06c098c4164f55d8ef1e8b25cbe6f3829d1a1e",
+      "original_sha256": "1b86fe6d4db0fa50276a1d386e06c098c4164f55d8ef1e8b25cbe6f3829d1a1e",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/design_private.json": {
+      "sha256": "e7ea1c5a6037f9aa5ddb2ad494aa4d1c07e96702ae1416236dd5533002ec35d8",
+      "original_sha256": "e7ea1c5a6037f9aa5ddb2ad494aa4d1c07e96702ae1416236dd5533002ec35d8",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/packet_B.jsonl": {
+      "sha256": "ab546c2262dea85ad8810e39e3329ef41bc1232c20099b8129fd38aec100d978",
+      "original_sha256": "ab546c2262dea85ad8810e39e3329ef41bc1232c20099b8129fd38aec100d978",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/packet_B.jsonl.bak": {
+      "sha256": "db41baea4e83e7b3338800fb4ecd4346d0a68212f70e25d97aa57cc7960170f3",
+      "original_sha256": "db41baea4e83e7b3338800fb4ecd4346d0a68212f70e25d97aa57cc7960170f3",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/packet_B.jsonl.events.jsonl": {
+      "sha256": "dc802f5473c5be9e223d18be089632767d45ef0351b34f0cb344f477667196db",
+      "original_sha256": "dc802f5473c5be9e223d18be089632767d45ef0351b34f0cb344f477667196db",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/packet_C.jsonl": {
+      "sha256": "46de1f8e10cbba23da2c99a239d459418c999d55ddea4729384e3aa08fe0c35b",
+      "original_sha256": "46de1f8e10cbba23da2c99a239d459418c999d55ddea4729384e3aa08fe0c35b",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/packet_C.jsonl.bak": {
+      "sha256": "8e8688af846cfa040e8e48b7d4a40b83dcb3ac9e1d22327aae2d5510bd9ccf16",
+      "original_sha256": "8e8688af846cfa040e8e48b7d4a40b83dcb3ac9e1d22327aae2d5510bd9ccf16",
+      "modified": false
+    },
+    "datasets_zh/runs/paired_human_audit/packet_C.jsonl.events.jsonl": {
+      "sha256": "5b3148ed29afbfdf1a83ba93d0e8fcbec3550738b570ba72a7c9b88f3395ec58",
+      "original_sha256": "5b3148ed29afbfdf1a83ba93d0e8fcbec3550738b570ba72a7c9b88f3395ec58",
       "modified": false
     }
   },

@@ -1,6 +1,4 @@
-# ECHO
-
-Controlled measurement of hallucination recurrence in Chinese dialogue.
+# ECHO: Controlled Measurement of Hallucination Contagion in Chinese Multi-Turn Dialogue
 
 The study evaluates seven open-weight models and two hosted endpoints. Hunyuan
 and Kimi are semantic judges, not evaluated subjects. The frozen rule supplies
@@ -13,6 +11,7 @@ headline labels; human audits and semantic scoring assess measurement validity.
 - `datasets_zh/runs/`: saved outputs, labels, and provenance records.
 - `reports_zh/`: results and frozen judge protocols.
 - `docs/ANNOTATION_GUIDELINES_ZH_EN.md`: bilingual annotation instructions.
+- `docs/PAIRED_HUMAN_AUDIT.md`: paired validation protocol and reproduction command.
 - `tests/`: offline checks, including synthetic API calls.
 
 ## Where to start
@@ -23,6 +22,7 @@ headline labels; human audits and semantic scoring assess measurement validity.
 | Hosted replications | `zh_api_deepseek_metrics.json` / `zh_api_doubao_metrics.json` |
 | Placebo and ambiguity sensitivity | `ccr_estimand_robustness_7models.json` |
 | Held-out detector coverage | `injected_recall_human_audit_r2_open7.json` |
+| Expanded paired human validation | `PAIRED_HUMAN_AUDIT_20260923.json` |
 | Self-induced primary and expanded cohorts | `selfinduced_u4_results.json` |
 | Full semantic-judge comparison | `DUAL_JUDGE_FULL_COMPARISON.json` |
 | Semantic placebo / correct-statement control | `HUNYUAN_PLACEBO_SUMMARY.json` / `TRUE_FACT_CONTROL_SUMMARY.json` |
@@ -55,6 +55,17 @@ python3 scripts/make_fig_forest.py
 
 These commands require no GPU or API calls. The plotting script creates
 `paper/figures/fig_forest.pdf` and `.png`; the manuscript is not included.
+
+## Recompute paired human validation
+
+```bash
+python3 scripts/compute_paired_human_audit.py --output reports_zh/paired_human_audit_recheck.json
+```
+
+The completed audit covers 216 injected pairs and 70 placebo pairs, with 42 pairs
+independently reviewed by a second annotator. The script checks packet hashes and
+event logs before weighted analysis; it requires no GPU or API calls.
+See `docs/PAIRED_HUMAN_AUDIT.md` for the sampling protocol and retained records.
 
 ## Environment
 

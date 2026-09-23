@@ -1,23 +1,4 @@
-"""Arm-by-scale interaction behind the dissociation claim (Section 6.1).
-
-Section 6.1 reports that scale cuts injected contagion 7.8-fold but end-to-end self-induced
-contagion only 2.9-fold. Two marginal trends do not by themselves establish that the two arms
-respond differently to scale, so this script tests the interaction directly.
-
-For each arm we fit the log-log slope of its rate against parameter count over the five Qwen2.5
-ladder points, then compare slopes. A slope uses all five points rather than the two endpoints,
-which keeps the estimate from turning on the noise in a single model. Uncertainty comes from a
-cluster bootstrap over the units that actually vary: the 60 seeds for the injected arm, and the
-60 hallucination-prone questions for the self-induced arm. The two arms draw on disjoint items,
-so they are resampled independently.
-
-The self-induced rate here is the end-to-end product (turn-1 hallucination rate times HCR_si),
-not the conditional HCR_si, because the conditional denominator itself shrinks with scale.
-
-    python -B scripts/compute_scale_interaction.py
-
-Writes reports/scale_interaction.json.
-"""
+"""Compare arm-by-scale slopes in the historical five-size Qwen analysis."""
 
 from __future__ import annotations
 

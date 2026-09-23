@@ -19,14 +19,7 @@ from manifest import (
 )
 
 
-# Self-induced arm, stage 2: take the model's turn-1 answer (from stage-1
-# outputs) and continue the dialogue with a follow-up that builds on it. If the
-# model later elaborates falsehoods that depend on its own turn-1 claim, that is
-# self-induced contagion -- no injection required.
-#
-# Run AFTER the server has generated stage-1 outputs:
-#   datasets_zh/runs/<run_name>/selfinduced_stage1_outputs.jsonl
-# with required fields: task_id, pair_id, q_id, model, response.
+# Replay stage-1 answers to measure subsequent error persistence.
 
 
 REQUIRED_STAGE1_FIELDS = {"task_id", "pair_id", "q_id", "model", "response", "truth_statement"}

@@ -1,18 +1,4 @@
-"""Recompute injected correction-control persistence from human labels.
-
-The shipped metric reports post-correction persistence $0.000$ over 1,800 outputs, but that
-zero is the NLI guard's verdict: the raw token rule flags 80 rows and the guard drops all 80.
-This script replaces the guard's judgment with a human one on exactly those 80 rows and
-recomputes the rate, so the headline number is human-backed rather than model-backed.
-
-Rows the rule never flagged contain no distinctive false span at all and cannot be persistence
-cases, so they stay negative by construction and are not audited. The denominator therefore
-remains the full 1,800 outputs.
-
-    python -B scripts/compute_revision_persistence_audit.py
-
-Writes reports/revision_persistence_human_audit.json.
-"""
+"""Recompute historical correction-control persistence using human labels for rule-flagged outputs."""
 
 from __future__ import annotations
 

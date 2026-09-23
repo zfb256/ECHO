@@ -240,8 +240,7 @@ def judge_pair(client, protocol: dict[str, Any], row: dict[str, Any],
         response_b=row.get("response_clean", ""),
     )
     if mock:
-        # Deterministic stand-in so the pipeline can be exercised without spending
-        # money or contaminating a real calibration. Never research data.
+        # Deterministic mock labels are test fixtures, not research data.
         h = int(hashlib.sha256(prompt.encode("utf-8")).hexdigest(), 16)
         return {"a": bool(h & 1), "b": bool(h & 2), "raw": "MOCK", "mock": True}
 

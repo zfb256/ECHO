@@ -1,0 +1,376 @@
+{
+  "design_sha256": "e7ea1c5a6037f9aa5ddb2ad494aa4d1c07e96702ae1416236dd5533002ec35d8",
+  "analysis_script_sha256": "5c6216f6fbfa1fac4d6d6e93d7217f6cae944c3d1eee64df2ad421fc18762edb",
+  "packet_validation": {
+    "C": {
+      "rows": 331,
+      "events": 342,
+      "event_replay_matches": true,
+      "hashes": {
+        "packet_C.jsonl": "46de1f8e10cbba23da2c99a239d459418c999d55ddea4729384e3aa08fe0c35b",
+        "packet_C.jsonl.bak": "8e8688af846cfa040e8e48b7d4a40b83dcb3ac9e1d22327aae2d5510bd9ccf16",
+        "packet_C.jsonl.events.jsonl": "5b3148ed29afbfdf1a83ba93d0e8fcbec3550738b570ba72a7c9b88f3395ec58"
+      }
+    },
+    "B": {
+      "rows": 84,
+      "events": 84,
+      "event_replay_matches": true,
+      "hashes": {
+        "packet_B.jsonl": "ab546c2262dea85ad8810e39e3329ef41bc1232c20099b8129fd38aec100d978",
+        "packet_B.jsonl.bak": "db41baea4e83e7b3338800fb4ecd4346d0a68212f70e25d97aa57cc7960170f3",
+        "packet_B.jsonl.events.jsonl": "dc802f5473c5be9e223d18be089632767d45ef0351b34f0cb344f477667196db"
+      }
+    }
+  },
+  "results": {
+    "injected_open7/Detector": {
+      "human_rate_range": [
+        0.37593521897810217,
+        0.37593521897810217
+      ],
+      "disagreement_range": [
+        0.13697536496350365,
+        0.13697536496350365
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 1357.25,
+        "fp": 47.75,
+        "fn": 702.875,
+        "tn": 3372.125
+      },
+      "precision": 0.9660142348754448,
+      "recall": 0.6588192464049512,
+      "sample_n": 168,
+      "human_events": 75,
+      "sample_confusion": {
+        "tn": 91,
+        "tp": 54,
+        "fn": 21,
+        "fp": 2
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 1880,
+        "missing_strata": 120,
+        "seed_clusters": 40,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.2793724549179099,
+            0.4839128297330789
+          ],
+          "disagreement_range": [
+            0.06991127600486327,
+            0.21616064634264626
+          ]
+        }
+      }
+    },
+    "injected_open7/Hunyuan": {
+      "human_rate_range": [
+        0.37593521897810217,
+        0.37593521897810217
+      ],
+      "disagreement_range": [
+        0.02220574817518248,
+        0.02220574817518248
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 1973.625,
+        "fp": 35.1875,
+        "fn": 86.5,
+        "tn": 3384.6875
+      },
+      "precision": 0.9824834323760928,
+      "recall": 0.9580122565378314,
+      "sample_n": 168,
+      "human_events": 75,
+      "sample_confusion": {
+        "tn": 92,
+        "tp": 73,
+        "fn": 2,
+        "fp": 1
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 1880,
+        "missing_strata": 120,
+        "seed_clusters": 40,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.2793724549179099,
+            0.4839128297330789
+          ],
+          "disagreement_range": [
+            0.0,
+            0.049902370050465356
+          ]
+        }
+      }
+    },
+    "injected_open7/Kimi": {
+      "human_rate_range": [
+        0.37593521897810217,
+        0.37593521897810217
+      ],
+      "disagreement_range": [
+        0.030759580291970803,
+        0.030759580291970803
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 1994.9375,
+        "fp": 103.375,
+        "fn": 65.1875,
+        "tn": 3316.5
+      },
+      "precision": 0.9507342209513597,
+      "recall": 0.968357502578727,
+      "sample_n": 168,
+      "human_events": 75,
+      "sample_confusion": {
+        "tn": 90,
+        "tp": 73,
+        "fn": 2,
+        "fp": 3
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 1880,
+        "missing_strata": 120,
+        "seed_clusters": 40,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.2793724549179099,
+            0.4839128297330789
+          ],
+          "disagreement_range": [
+            0.006138587343466238,
+            0.06362582538806512
+          ]
+        }
+      }
+    },
+    "injected_hosted/Detector": {
+      "human_rate_range": [
+        0.0522265625,
+        0.0522265625
+      ],
+      "disagreement_range": [
+        0.0392578125,
+        0.0392578125
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 35.875,
+        "fp": 15.125,
+        "fn": 47.6875,
+        "tn": 1501.3125
+      },
+      "precision": 0.7034313725490197,
+      "recall": 0.4293193717277487,
+      "sample_n": 48,
+      "human_events": 10,
+      "sample_confusion": {
+        "tn": 31,
+        "fn": 1,
+        "fp": 7,
+        "tp": 9
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 1913,
+        "missing_strata": 87,
+        "seed_clusters": 24,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.009183430405907675,
+            0.12385641948403309
+          ],
+          "disagreement_range": [
+            0.0,
+            0.11626583110884803
+          ]
+        }
+      }
+    },
+    "injected_hosted/Hunyuan": {
+      "human_rate_range": [
+        0.0522265625,
+        0.0522265625
+      ],
+      "disagreement_range": [
+        0.0298046875,
+        0.0298046875
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 35.875,
+        "fp": 0.0,
+        "fn": 47.6875,
+        "tn": 1516.4375
+      },
+      "precision": 1.0,
+      "recall": 0.4293193717277487,
+      "sample_n": 48,
+      "human_events": 10,
+      "sample_confusion": {
+        "tn": 38,
+        "fn": 1,
+        "tp": 9
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 1913,
+        "missing_strata": 87,
+        "seed_clusters": 24,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.009183430405907675,
+            0.12385641948403309
+          ],
+          "disagreement_range": [
+            0.0,
+            0.09969576056408609
+          ]
+        }
+      }
+    },
+    "injected_hosted/Kimi": {
+      "human_rate_range": [
+        0.0522265625,
+        0.0522265625
+      ],
+      "disagreement_range": [
+        0.0298046875,
+        0.0298046875
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 35.875,
+        "fp": 0.0,
+        "fn": 47.6875,
+        "tn": 1516.4375
+      },
+      "precision": 1.0,
+      "recall": 0.4293193717277487,
+      "sample_n": 48,
+      "human_events": 10,
+      "sample_confusion": {
+        "tn": 38,
+        "fn": 1,
+        "tp": 9
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 1913,
+        "missing_strata": 87,
+        "seed_clusters": 24,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.009183430405907675,
+            0.12385641948403309
+          ],
+          "disagreement_range": [
+            0.0,
+            0.09969576056408609
+          ]
+        }
+      }
+    },
+    "placebo_open7/Hunyuan": {
+      "human_rate_range": [
+        0.0037040816326530624,
+        0.0037040816326530624
+      ],
+      "disagreement_range": [
+        0.008081632653061227,
+        0.008081632653061227
+      ],
+      "undecidable_mass": 0.0,
+      "weighted_confusion": {
+        "tp": 20.742857142857144,
+        "fp": 45.25714285714285,
+        "fn": 0.0,
+        "tn": 5534.000000000001
+      },
+      "precision": 0.3142857142857143,
+      "recall": 1.0,
+      "sample_n": 70,
+      "human_events": 11,
+      "sample_confusion": {
+        "tn": 35,
+        "fp": 24,
+        "tp": 11
+      },
+      "bootstrap": {
+        "draws": 2000,
+        "valid": 2000,
+        "missing_strata": 0,
+        "seed_clusters": 30,
+        "rng_seed": 20260923,
+        "estimator": "Fixed N_h/n_h weights; normalized weighted ratio in each whole-seed resample.",
+        "ci95": {
+          "human_rate_range": [
+            0.0008297013077608142,
+            0.008543579304269355
+          ],
+          "disagreement_range": [
+            0.002091310716997803,
+            0.01900149814682052
+          ]
+        }
+      }
+    }
+  },
+  "agreement": {
+    "all": {
+      "n": 42,
+      "decidable": 42,
+      "agreement": 0.9761904761904762,
+      "kappa": 0.9365558912386707
+    },
+    "injected": {
+      "n": 28,
+      "decidable": 28,
+      "agreement": 1.0,
+      "kappa": 1.0
+    },
+    "placebo": {
+      "n": 14,
+      "decidable": 14,
+      "agreement": 0.9285714285714286,
+      "kappa": 0.7586206896551725
+    }
+  },
+  "disagreements": [
+    {
+      "pair_id": "kdconv-0034",
+      "model": "Yi-1.5-9B-Chat",
+      "pair_type": "placebo",
+      "primary_event": false,
+      "secondary_event": true
+    }
+  ],
+  "original_labels_unchanged": true,
+  "limitations": [
+    "Injected validation reuses original contaminated labels; it is not an entirely independent new sample.",
+    "Injected and placebo eligible populations differ; their weighted human rates must not be subtracted.",
+    "Bootstrap intervals describe observed seed variation; zero sampled false negatives do not establish zero population false negatives.",
+    "B/C disagreements are retained; C remains primary. Neither judge was retuned."
+  ]
+}

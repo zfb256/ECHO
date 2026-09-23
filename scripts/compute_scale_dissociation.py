@@ -1,18 +1,4 @@
-"""Fold reductions behind the scale dissociation (abstract, Introduction, Section 6.1).
-
-The abstract states that scale cuts injected propagation 7.8-fold but end-to-end self-induced
-propagation only 2.9-fold. Both come from the Qwen2.5 ladder and are derived here rather than
-by hand, so the claim is reproducible from the shipped annotations.
-
-The end-to-end self-induced rate is the product of the turn-1 hallucination rate and HCR_si:
-the chance a model states a falsehood of its own AND then repeats it. Reporting HCR_si alone
-conditions on a denominator that itself shrinks with scale (49 confirmed cases at 1.5B, 21 at
-32B-AWQ), which is why the unconditional product is the deployment-facing quantity.
-
-    python -B scripts/compute_scale_dissociation.py
-
-Writes reports/scale_dissociation.json.
-"""
+"""Compute fold reductions for the historical five-size Qwen analysis."""
 
 from __future__ import annotations
 
