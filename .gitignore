@@ -1,0 +1,15 @@
+.env
+.env.*
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+models/
+datasets_zh/raw/
+datasets_zh/interim/
+paper/
+reports_zh/*_recheck.json
+*.log
+*.zip
+Thumbs.db
+.DS_Store

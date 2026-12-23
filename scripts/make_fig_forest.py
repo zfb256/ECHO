@@ -33,7 +33,7 @@ def build():
     m, agg = d["models"], d["open_weight_aggregate"]
 
     rows = ([(n, m[n], CLEAN) for n in OPEN]
-            + [("Open-weight aggregate", agg, INK)]
+            + [("Open-weight pool", agg, INK)]
             + [(n, m[n], CLEAN) for n in HOSTED])
 
     fig, ax = plt.subplots(figsize=(3.15, 2.45))
@@ -64,7 +64,7 @@ def build():
 
     ax.set_xlim(-0.03, 0.60)
     ax.set_xticks([0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6])
-    ax.set_xlabel("injected $-$ placebo gap (detected)", fontsize=7.6,
+    ax.set_xlabel("Recurrence rate − placebo rate", fontsize=7.6,
                   color=INK, labelpad=2)
     ax.tick_params(axis="x", labelsize=7.0, colors=MUTED, length=2.5)
     ax.tick_params(axis="y", length=0, colors=INK)
@@ -78,7 +78,7 @@ def build():
 
     # the two hosted rows are a different population; mark the break
     ax.axhline(1.5, color=LINE, linewidth=0.7, zorder=1)
-    ax.text(0.585, 0.5, "hosted", fontsize=6.6, color=MUTED, ha="right",
+    ax.text(0.585, 0.5, "Hosted", fontsize=6.6, color=MUTED, ha="right",
             va="center", style="italic")
 
     fig.tight_layout(pad=0.25)

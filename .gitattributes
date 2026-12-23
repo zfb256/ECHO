@@ -1,0 +1,3 @@
+# Validation compares SHA-256 hashes of the original bytes. Preserve mixed
+# LF and CRLF records in commits, release archives and working copies.
+* -text

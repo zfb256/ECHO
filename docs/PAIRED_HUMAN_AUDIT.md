@@ -10,7 +10,7 @@ responses of 42 pairs (84 judgments). C remains primary; disagreements are retai
 Run from the project root with the installed dependencies; no GPU or API calls are needed.
 
 ```bash
-python3 -B scripts/compute_paired_human_audit.py --output reports_zh/paired_human_audit_recheck.json
+python3 -B scripts/compute_paired_human_audit.py --audit datasets_zh/runs/paired_human_audit --output reports_zh/paired_human_audit_recheck.json
 ```
 
 The script refuses to overwrite an existing report. It checks source hashes,
@@ -36,7 +36,7 @@ placebo samples cover different eligible populations; their human rates are not 
 
 ## Records
 
-`datasets_zh/runs/paired_human_audit_20260923/` contains completed `packet_C.jsonl`
+`datasets_zh/runs/paired_human_audit/` contains completed `packet_C.jsonl`
 and `packet_B.jsonl`, their original `.bak` files, and `.events.jsonl` logs.
 `design_private.json` holds sampling weights, source hashes, and the blind mapping.
 Its name reflects its use during annotation; it is released after completion for

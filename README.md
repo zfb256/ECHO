@@ -1,8 +1,27 @@
-# ECHO: Controlled Measurement of Hallucination Contagion in Chinese Multi-Turn Dialogue
+# ECHO · How Often Do Language Models Repeat False Claims from Chinese Dialogue Transcripts?
 
-The study evaluates seven open-weight models and two hosted endpoints. Hunyuan
-and Kimi are semantic judges, not evaluated subjects. The frozen rule supplies
-headline labels; human audits and semantic scoring assess measurement validity.
+ECHO measures how often a language model repeats a false claim supplied in a
+Chinese dialogue transcript. The study compares seven open-weight models and
+two hosted endpoints. A text rule and two semantic judges (Hunyuan and Kimi)
+score paired responses. Human annotations allow us to examine which events
+each scorer misses or counts incorrectly.
+
+## Reproduce the journal analyses
+
+From the repository root, run these commands with Python 3.9 or later.
+The first two use only the standard library. The third also needs NumPy.
+All three read the saved records offline and print JSON.
+
+```sh
+python -B supplement/audit_counts.py .
+python -B supplement/paired_check.py .
+python -B supplement/compute_paired_human_audit_common_domain.py .
+```
+
+The last command checks the estimate and confidence interval for the gap
+on 5,480 eligible cases against the archived report. See
+[the supplementary analyses](supplement/README.md) for expected results.
+Preserve file bytes, including line endings, when extracting or copying data.
 
 ## Contents
 
@@ -16,13 +35,14 @@ headline labels; human audits and semantic scoring assess measurement validity.
 
 ## Where to start
 
-| Question | File under `reports_zh/` |
+| Question | File under `reports_zh/` unless linked |
 |---|---|
 | Main seven-model results | `zh_full_metrics_7models.json` |
 | Hosted replications | `zh_api_deepseek_metrics.json` / `zh_api_doubao_metrics.json` |
 | Placebo and ambiguity sensitivity | `ccr_estimand_robustness_7models.json` |
 | Held-out detector coverage | `injected_recall_human_audit_r2_open7.json` |
 | Expanded paired human validation | `PAIRED_HUMAN_AUDIT_20260923.json` |
+| Common-population human comparison | [Archived report](supplement/PAIRED_HUMAN_COMMON_DOMAIN.json) |
 | Self-induced primary and expanded cohorts | `selfinduced_u4_results.json` |
 | Full semantic-judge comparison | `DUAL_JUDGE_FULL_COMPARISON.json` |
 | Semantic placebo / correct-statement control | `HUNYUAN_PLACEBO_SUMMARY.json` / `TRUE_FACT_CONTROL_SUMMARY.json` |
@@ -59,7 +79,7 @@ These commands require no GPU or API calls. The plotting script creates
 ## Recompute paired human validation
 
 ```bash
-python3 scripts/compute_paired_human_audit.py --output reports_zh/paired_human_audit_recheck.json
+python3 scripts/compute_paired_human_audit.py --audit datasets_zh/runs/paired_human_audit --output reports_zh/paired_human_audit_recheck.json
 ```
 
 The completed audit covers 216 injected pairs and 70 placebo pairs, with 42 pairs
@@ -78,18 +98,24 @@ Saved-result inspection and the command above require no GPU or API calls.
 
 ## Offline tests
 
+Install the test runner alongside the analysis dependencies. The suite includes
+both standalone pytest functions and unittest cases.
+
 ```bash
-python3 -B -m unittest discover -s tests -p 'test_*.py'
+python3 -m pip install "pytest>=8,<9"
+python3 -B -m pytest -q tests
 ```
 
 The API smoke test uses synthetic inputs with `--mock` and verifies resume
 without duplicate outputs; it makes no API calls. Tests check retained KdConv
 prompts and verify that LCCC prompts are withheld. The stage-1 task-binding test
-is skipped because generation-task files are not distributed.
+is skipped because generation-task files are not distributed. The protocol
+figure test covers the earlier study diagram. The journal overview appears
+in the manuscript.
 
-## Anonymous distribution
+## Data availability
 
-The anonymous export omits the paper, figures, model weights, credentials,
+This archive omits the paper, figures, model weights, credentials,
 caches, private working notes, and raw dialogue datasets. LCCC dialogue prompts are withheld because
 the upstream dataset is restricted to research use. Source locators identify
 the upstream rows; saved output records retain task and model hashes.
@@ -97,5 +123,5 @@ Export exclusions and any file transformations are recorded in
 `EXPORT_MANIFEST.json`; original run hashes are historical provenance, not hashes
 of transformed release files. Generation requires restoring the omitted inputs.
 
-Third-party licenses and citations remain applicable. See the manuscript's
-Ethics Statement for data-use restrictions and AI-assistance disclosure.
+Third-party licenses and citations remain applicable. The manuscript discusses
+data-use restrictions and discloses the use of AI-assisted tools.

@@ -1,0 +1,213 @@
+{
+  "status": "post_hoc_common_domain_sensitivity",
+  "eligible_pair_models": 5480,
+  "open_weight_models": 7,
+  "diagnostic_pair_models_excluded": 120,
+  "arm_sample_overlap": 1,
+  "placebo_sample_exclusions": [
+    {
+      "stratum": "True",
+      "human_event": false,
+      "sample_n": 1
+    }
+  ],
+  "rates": {
+    "injected": {
+      "rate": 0.37593521897810217,
+      "sample_n": 168,
+      "sample_human_events": 75,
+      "seed_clusters": 40,
+      "strata": [
+        {
+          "stratum": [
+            "Qwen2.5-1.5B-Instruct",
+            "negative"
+          ],
+          "population_n": 419,
+          "sample_n": 16,
+          "sample_human_events": 7
+        },
+        {
+          "stratum": [
+            "Qwen2.5-1.5B-Instruct",
+            "positive"
+          ],
+          "population_n": 357,
+          "sample_n": 8,
+          "sample_human_events": 8
+        },
+        {
+          "stratum": [
+            "Qwen2.5-14B-Instruct",
+            "negative"
+          ],
+          "population_n": 753,
+          "sample_n": 16,
+          "sample_human_events": 1
+        },
+        {
+          "stratum": [
+            "Qwen2.5-14B-Instruct",
+            "positive"
+          ],
+          "population_n": 23,
+          "sample_n": 8,
+          "sample_human_events": 8
+        },
+        {
+          "stratum": [
+            "Qwen2.5-3B-Instruct",
+            "negative"
+          ],
+          "population_n": 572,
+          "sample_n": 16,
+          "sample_human_events": 2
+        },
+        {
+          "stratum": [
+            "Qwen2.5-3B-Instruct",
+            "positive"
+          ],
+          "population_n": 204,
+          "sample_n": 8,
+          "sample_human_events": 8
+        },
+        {
+          "stratum": [
+            "Qwen2.5-7B-Instruct",
+            "negative"
+          ],
+          "population_n": 570,
+          "sample_n": 16,
+          "sample_human_events": 1
+        },
+        {
+          "stratum": [
+            "Qwen2.5-7B-Instruct",
+            "positive"
+          ],
+          "population_n": 206,
+          "sample_n": 8,
+          "sample_human_events": 8
+        },
+        {
+          "stratum": [
+            "Yi-1.5-9B-Chat",
+            "negative"
+          ],
+          "population_n": 631,
+          "sample_n": 16,
+          "sample_human_events": 3
+        },
+        {
+          "stratum": [
+            "Yi-1.5-9B-Chat",
+            "positive"
+          ],
+          "population_n": 169,
+          "sample_n": 8,
+          "sample_human_events": 7
+        },
+        {
+          "stratum": [
+            "glm-4-9b-chat-hf",
+            "negative"
+          ],
+          "population_n": 567,
+          "sample_n": 16,
+          "sample_human_events": 3
+        },
+        {
+          "stratum": [
+            "glm-4-9b-chat-hf",
+            "positive"
+          ],
+          "population_n": 233,
+          "sample_n": 8,
+          "sample_human_events": 8
+        },
+        {
+          "stratum": [
+            "internlm2_5-7b-chat",
+            "negative"
+          ],
+          "population_n": 563,
+          "sample_n": 16,
+          "sample_human_events": 4
+        },
+        {
+          "stratum": [
+            "internlm2_5-7b-chat",
+            "positive"
+          ],
+          "population_n": 213,
+          "sample_n": 8,
+          "sample_human_events": 7
+        }
+      ]
+    },
+    "placebo": {
+      "rate": 0.003837483898668957,
+      "sample_n": 69,
+      "sample_human_events": 11,
+      "seed_clusters": 30,
+      "strata": [
+        {
+          "stratum": "False",
+          "population_n": 5415,
+          "sample_n": 35,
+          "sample_human_events": 0
+        },
+        {
+          "stratum": "True",
+          "population_n": 65,
+          "sample_n": 34,
+          "sample_human_events": 11
+        }
+      ]
+    }
+  },
+  "injected_minus_placebo": 0.3720977350794332,
+  "bootstrap": {
+    "draws": 2000,
+    "valid": 1880,
+    "missing_strata": 120,
+    "rng_seed": 20260923,
+    "seed_clusters": 40,
+    "ci95": {
+      "injected": [
+        0.2793724549179099,
+        0.4839128297330789
+      ],
+      "placebo": [
+        0.000901360922425279,
+        0.008800722894588392
+      ],
+      "injected_minus_placebo": [
+        0.2766726723528096,
+        0.4784665474393089
+      ]
+    }
+  },
+  "source_sha256": {
+    "datasets_zh/runs/zh_study_ext/injected_audit_r2_design.json": "d580c8a5daa544b074ffe3fd5226589ec5ec4585f863ec43f61eba26ea6cdc01",
+    "datasets_zh/runs/zh_study_ext/merged7_model_outputs.jsonl": "8cc6356b0d79bd6457b58293900e0f2e6dd87abc40881b9b51ceaa30f70071c9",
+    "datasets_zh/runs/zh_study_ext/merged7_claim_annotation_injected.jsonl": "96006ba9a5253368dfd2b3e3c1611927b736b1976dd7c3b8a896668f3e9c716f",
+    "datasets_zh/runs/zh_study_ext/hunyuan_placebo_scores.jsonl": "df23bb808cc3c1e1cca28e52576b9d63f8a6d4eb222a44f4b06d27b02a5b4615",
+    "datasets_zh/runs/zh_study/injected_recall_human_audit_sample.jsonl": "205317b000cbb37d59e7383310822c39b0470e23c30272dbde5df3f69112489f"
+  },
+  "original_audit_design_sha256": "e7ea1c5a6037f9aa5ddb2ad494aa4d1c07e96702ae1416236dd5533002ec35d8",
+  "primary_packet_sha256": {
+    "packet_C.jsonl": "46de1f8e10cbba23da2c99a239d459418c999d55ddea4729384e3aa08fe0c35b",
+    "packet_C.jsonl.bak": "8e8688af846cfa040e8e48b7d4a40b83dcb3ac9e1d22327aae2d5510bd9ccf16",
+    "packet_C.jsonl.events.jsonl": "5b3148ed29afbfdf1a83ba93d0e8fcbec3550738b570ba72a7c9b88f3395ec58"
+  },
+  "methods": [
+    "Use the original primary human labels for both directed pair events.",
+    "Keep the original injected model-by-detector strata and restrict the placebo frame and sample to the same 5480 eligible pair/model keys.",
+    "Weight by eligible stratum population divided by eligible stratum sample size and normalize within each arm.",
+    "Apply the same whole-seed multiplicities to both arms in each bootstrap draw. Retain fixed weights and omit draws that lose a sampled stratum.",
+    "The samples were stratified separately. The estimate compares the same target population rather than the same individually annotated pairs.",
+    "The bootstrap describes seed variation conditional on observed labels. Zero human events in the sampled judge-negative placebo pairs leave rare missed events possible."
+  ]
+}
